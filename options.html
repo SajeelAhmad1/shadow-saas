@@ -1,42 +1,3 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Extension Settings</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            font-size: 16px;
-            margin-bottom: 10px;
-        }
-        button {
-            padding: 10px;
-            font-size: 16px;
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-    </style>
-</head>
-<body>
-    <h2>Enter the Token</h2>
-    <p>Paste the token provided by the admin here:</p>
-    <input type="text" id="tokenInput" placeholder="Paste token here...">
-    <button id="saveButton">Save Token</button>
-
-    <script src="options.js"></script>
-</body>
-</html> -->
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,74 +5,364 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Extension Settings</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            max-width: 600px;
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            font-size: 16px;
-            margin-bottom: 10px;
+        * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            background-color: #4CAF50;
-            color: white;
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: #6b7280;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .input-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 32px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .tokens-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 32px;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .tokens-section::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .tokens-section::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .tokens-section::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .tokens-section::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group h2 {
+            font-size: 20px;
+            color: #1f2937;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-group p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-family: 'Courier New', monospace;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
             border: none;
+            border-radius: 8px;
             cursor: pointer;
-            border-radius: 4px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        button:hover {
-            background-color: #45a049;
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
         }
-        #tokenList {
-            list-style: none;
-            padding: 0;
-            margin-top: 20px;
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
         }
-        #tokenList li {
-            padding: 10px;
-            background-color: #f5f5f5;
-            margin-bottom: 10px;
-            border-radius: 4px;
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-delete {
+            background-color: #ef4444;
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        .btn-delete:hover {
+            background-color: #dc2626;
+        }
+
+        .tokens-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            word-break: break-all;
+            margin-bottom: 16px;
         }
-        .delete-btn {
-            background-color: #f44336;
-            margin-left: 10px;
-            padding: 5px 10px;
+
+        .tokens-header h3 {
+            font-size: 18px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .token-count {
+            background-color: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        #tokenList {
+            list-style: none;
+        }
+
+        #tokenList li {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        #tokenList li:hover {
+            border-color: #667eea;
+            background: #f3f4f6;
+        }
+
+        .token-text {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #374151;
+            word-break: break-all;
+            flex: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9ca3af;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
             font-size: 14px;
         }
-        .delete-btn:hover {
-            background-color: #da190b;
+
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease-out;
+            z-index: 1000;
+            max-width: 300px;
         }
-        h2 {
-            color: #333;
+
+        .alert-success {
+            background-color: #10b981;
+            color: white;
         }
-        .status {
-            margin-top: 20px;
-            padding: 10px;
-            background-color: #e3f2fd;
-            border-radius: 4px;
+
+        .alert-error {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .alert-warning {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 24px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .input-section {
+                position: relative;
+                top: 0;
+            }
+
+            .tokens-section {
+                max-height: 500px;
+            }
         }
     </style>
 </head>
 <body>
-    <h2>Employee Token Management</h2>
-    <p>Paste the token provided by the admin here:</p>
-    <input type="text" id="tokenInput" placeholder="Paste token here...">
-    <button id="saveButton">Save Token</button>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Token Management</h1>
+            <p>Securely manage your employee access tokens</p>
+        </div>
 
-    <div class="status">
-        <h3>Saved Tokens</h3>
-        <ul id="tokenList"></ul>
+        <div class="content">
+            <!-- Left Side: Input Section -->
+            <div class="input-section">
+                <div class="input-group">
+                    <h2>Add New Token</h2>
+                    <p>Paste the token provided by your administrator</p>
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="tokenInput" 
+                            placeholder="Paste your token here..."
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+
+                <button id="saveButton" class="btn btn-primary">
+                    💾 Save Token
+                </button>
+
+                <div class="divider"></div>
+
+                <div style="text-align: center; color: #6b7280; font-size: 13px;">
+                    <p>🔒 Your tokens are stored securely</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Tokens List -->
+            <div class="tokens-section">
+                <div class="tokens-header">
+                    <h3>Saved Tokens</h3>
+                    <span class="token-count" id="tokenCount">0</span>
+                </div>
+                <ul id="tokenList">
+                    <!-- Tokens will be dynamically inserted here -->
+                </ul>
+            </div>
+        </div>
     </div>
 
     <script src="options.js"></script>
