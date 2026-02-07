@@ -18,7 +18,7 @@ document.getElementById("saveButton").addEventListener("click", function() {
   const token = document.getElementById("tokenInput").value.trim();
 
   if (!token) {
-    showAlert("Please paste a valid token.", 'warning');
+    showAlert("Please enter a valid token.", 'warning');
     return;
   }
 
@@ -38,9 +38,9 @@ document.getElementById("saveButton").addEventListener("click", function() {
     // Save updated array
     chrome.storage.sync.set({ employeeTokens: tokens }, function() {
       if (data.employeeTokens && data.employeeTokens.length > 0) {
-        showAlert("✓ Token replaced successfully!", 'success');
+        showAlert("Token updated successfully!", 'success');
       } else {
-        showAlert("✓ Token saved successfully!", 'success');
+        showAlert("Token saved successfully!", 'success');
       }
       displayTokens();
       document.getElementById("tokenInput").value = "";
@@ -53,10 +53,8 @@ function displayTokens() {
   chrome.storage.sync.get("employeeTokens", function(data) {
     const tokens = data.employeeTokens || [];
     const tokenList = document.getElementById("tokenList");
-    const tokenCount = document.getElementById("tokenCount");
     
     tokenList.innerHTML = "";
-    tokenCount.textContent = tokens.length;
     
     if (tokens.length === 0) {
       tokenList.innerHTML = `
@@ -64,7 +62,7 @@ function displayTokens() {
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
           </svg>
-          <p>No token configured yet.<br>Add your token above to get started.</p>
+          <p>No token configured<br>Add your token above to get started</p>
         </div>
       `;
       return;
@@ -72,14 +70,15 @@ function displayTokens() {
     
     tokens.forEach((token, index) => {
       const li = document.createElement("li");
+      li.className = "token-item";
       
       const tokenText = document.createElement("span");
       tokenText.className = "token-text";
       tokenText.textContent = token;
       
       const deleteBtn = document.createElement("button");
-      deleteBtn.className = "btn btn-delete";
-      deleteBtn.innerHTML = "🗑️ Remove";
+      deleteBtn.className = "btn btn-danger";
+      deleteBtn.innerHTML = "Remove";
       deleteBtn.addEventListener("click", function() {
         deleteToken(index);
       });
@@ -93,7 +92,7 @@ function displayTokens() {
 
 // Delete a token by index
 function deleteToken(index) {
-  if (!confirm("Are you sure you want to delete this token? This will remove your access.")) {
+  if (!confirm("Are you sure you want to remove this token? This will remove your access.")) {
     return;
   }
 

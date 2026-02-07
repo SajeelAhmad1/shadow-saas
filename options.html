@@ -13,102 +13,62 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: white;
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px;
         }
 
         .container {
-            max-width: 1200px;
-            width: 100%;
+            max-width: 900px;
             margin: 0 auto;
         }
 
         .header {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            padding: 32px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 24px;
             margin-bottom: 20px;
-            text-align: center;
+            border: 1px solid #e5e7eb;
         }
 
         .header h1 {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 24px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
         }
 
         .header p {
-            font-size: 15px;
-            color: #6b7280;
-        }
-
-        .content {
-            display: grid;
-            grid-template-columns: 400px 1fr;
-            gap: 20px;
-            align-items: start;
-        }
-
-        .input-section {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            padding: 32px;
-            position: sticky;
-            top: 20px;
-        }
-
-        .tokens-section {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            padding: 32px;
-            max-height: calc(100vh - 200px);
-            overflow-y: auto;
-        }
-
-        .tokens-section::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .tokens-section::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
-        }
-
-        .tokens-section::-webkit-scrollbar-thumb {
-            background: #667eea;
-            border-radius: 10px;
-        }
-
-        .tokens-section::-webkit-scrollbar-thumb:hover {
-            background: #764ba2;
-        }
-
-        .input-group {
-            margin-bottom: 24px;
-        }
-
-        .input-group h2 {
-            font-size: 20px;
-            color: #1f2937;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .input-group p {
             font-size: 14px;
             color: #6b7280;
+        }
+
+        .card {
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
             margin-bottom: 16px;
         }
 
-        .input-group label {
+        .form-label {
             display: block;
             font-size: 14px;
             font-weight: 500;
@@ -116,107 +76,100 @@
             margin-bottom: 8px;
         }
 
-        .input-wrapper {
-            position: relative;
-        }
-
         input[type="text"] {
             width: 100%;
-            padding: 12px 16px;
-            font-size: 15px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
             transition: all 0.2s;
             font-family: 'Courier New', monospace;
+            background-color: #ffffff;
         }
 
         input[type="text"]:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #6b2d9e;
+            box-shadow: 0 0 0 3px rgba(107, 45, 158, 0.1);
         }
 
         .btn {
-            padding: 12px 24px;
-            font-size: 15px;
-            font-weight: 600;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 500;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             cursor: pointer;
             transition: all 0.2s;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: #6b2d9e;
             color: white;
-            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            background-color: #5a2585;
         }
 
         .btn-primary:active {
-            transform: translateY(0);
+            transform: scale(0.98);
         }
 
-        .btn-delete {
+        .btn-danger {
             background-color: #ef4444;
             color: white;
+            font-size: 13px;
             padding: 6px 12px;
-            font-size: 12px;
-            border-radius: 6px;
         }
 
-        .btn-delete:hover {
+        .btn-danger:hover {
             background-color: #dc2626;
         }
 
-        .tokens-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
         }
 
-        .tokens-header h3 {
-            font-size: 18px;
-            color: #1f2937;
+        .stat-card {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 28px;
             font-weight: 600;
+            color: #111827;
         }
 
-        .token-count {
-            background-color: #667eea;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        #tokenList {
+        .token-list {
             list-style: none;
         }
 
-        #tokenList li {
+        .token-item {
             background: #f9fafb;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 12px;
             margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            transition: all 0.2s;
-        }
-
-        #tokenList li:hover {
-            border-color: #667eea;
-            background: #f3f4f6;
         }
 
         .token-text {
@@ -234,10 +187,10 @@
         }
 
         .empty-state svg {
-            width: 64px;
-            height: 64px;
-            margin-bottom: 16px;
-            opacity: 0.5;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 12px;
+            opacity: 0.4;
         }
 
         .empty-state p {
@@ -248,11 +201,11 @@
             position: fixed;
             top: 20px;
             right: 20px;
-            padding: 16px 24px;
-            border-radius: 8px;
+            padding: 12px 20px;
+            border-radius: 6px;
             font-size: 14px;
             font-weight: 500;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
             animation: slideIn 0.3s ease-out;
             z-index: 1000;
             max-width: 300px;
@@ -295,73 +248,84 @@
             }
         }
 
+        .info-badge {
+            display: inline-block;
+            background-color: #f3f4f6;
+            color: #6b7280;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+
         .divider {
             height: 1px;
             background: #e5e7eb;
-            margin: 24px 0;
+            margin: 20px 0;
         }
 
-        /* Responsive Design */
-        @media (max-width: 968px) {
-            .content {
-                grid-template-columns: 1fr;
-            }
+        .brand-header {
+            background: #e8e4f3;
+            border-radius: 8px;
+            padding: 32px 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid #d4cce8;
+        }
 
-            .input-section {
-                position: relative;
-                top: 0;
-            }
+        .brand-logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
 
-            .tokens-section {
-                max-height: 500px;
-            }
+        .brand-tagline {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 400;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>🔐 Token Management</h1>
-            <p>Securely manage your employee access tokens</p>
+        <div class="brand-header">
+            <div class="brand-logo">Shadow SaaS</div>
+            <div class="brand-tagline">Employee Extension Settings</div>
         </div>
 
-        <div class="content">
-            <!-- Left Side: Input Section -->
-            <div class="input-section">
-                <div class="input-group">
-                    <h2>Add New Token</h2>
-                    <p>Paste the token provided by your administrator</p>
-                    <div class="input-wrapper">
-                        <input 
-                            type="text" 
-                            id="tokenInput" 
-                            placeholder="Paste your token here..."
-                            autocomplete="off"
-                        >
-                    </div>
-                </div>
-
-                <button id="saveButton" class="btn btn-primary">
-                    💾 Save Token
-                </button>
-
-                <div class="divider"></div>
-
-                <div style="text-align: center; color: #6b7280; font-size: 13px;">
-                    <p>🔒 Your tokens are stored securely</p>
-                </div>
+        <div class="card">
+            <h2>Add Token</h2>
+            <p class="card-description">Enter the token provided by your administrator</p>
+            
+            <div class="form-group">
+                <label class="form-label" for="tokenInput">Access Token</label>
+                <input 
+                    type="text" 
+                    id="tokenInput" 
+                    placeholder="Paste your token here..."
+                    autocomplete="off"
+                >
             </div>
 
-            <!-- Right Side: Tokens List -->
-            <div class="tokens-section">
-                <div class="tokens-header">
-                    <h3>Current Token</h3>
-                    <span class="token-count" id="tokenCount">0</span>
-                </div>
-                <ul id="tokenList">
-                    <!-- Token will be dynamically inserted here -->
-                </ul>
+            <button id="saveButton" class="btn btn-primary">
+                <span>💾</span>
+                <span>Save Token</span>
+            </button>
+
+            <div class="info-badge">
+                🔒 Your token is stored securely in browser storage
             </div>
+        </div>
+
+        <div class="card">
+            <h2>Current Token</h2>
+            <p class="card-description">Your active access token</p>
+            
+            <ul id="tokenList" class="token-list">
+                <!-- Tokens will be dynamically inserted here -->
+            </ul>
         </div>
     </div>
 
