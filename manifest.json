@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Purchase & OAuth Detector",
+  "version": "1.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "alarms",
+    "storage",
+    "notifications"
+  ],
+  "options_page": "options.html",
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
